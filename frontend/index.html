@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic RAG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside class="rail">
+  <h1>Agentic RAG</h1>
+  <p id="keys" class="muted"></p>
+  <section>
+    <h2>Add a source</h2>
+    <label class="drop" for="pdf">Choose a PDF</label>
+    <input id="pdf" type="file" accept="application/pdf" hidden>
+    <form id="urlForm"><input id="url" type="url" placeholder="https://…" aria-label="Web page URL"><button>Add URL</button></form>
+    <p id="status" class="muted" role="status"></p>
+  </section>
+  <section>
+    <h2>Your sources</h2>
+    <ul id="sources"><li class="muted">Nothing added yet. Add a PDF or URL to ask about it.</li></ul>
+  </section>
+</aside>
+<main>
+  <div id="chat" aria-live="polite">
+    <div class="empty">Ask a question about your sources. With no match, the agent searches the web.</div>
+  </div>
+  <form id="ask">
+    <label class="toggle"><input type="checkbox" id="web"> Search the web only</label>
+    <div class="row"><textarea id="q" rows="1" placeholder="Ask about your documents" aria-label="Your question"></textarea><button>Ask</button></div>
+  </form>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
